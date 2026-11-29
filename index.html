@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Интерактивная викторина по основам Python: 12 вопросов, таблица рекордов и немного азарта.">
+  <title>Python Политех — проверь себя</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --ink: #17241f;
+      --muted: #68736d;
+      --line: #e4e6df;
+      --green: #c9f36a;
+      --green-dark: #233323;
+      --white: #fff;
+      --orange: #f28a63;
+      --shadow: 0 24px 70px rgba(32, 48, 39, .09);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      min-width: 320px;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+
+    .shell {
+      width: min(1180px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 36, 31, .09);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 8px);
+      gap: 3px;
+      transform: rotate(-8deg);
+    }
+
+    .brand-mark i {
+      width: 8px;
+      height: 8px;
+      display: block;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    .brand-mark i:nth-child(2) { background: #98c842; }
+    .brand-mark i:nth-child(3) { background: #98c842; }
+
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #536058;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--ink); }
+
+    .nav-cta {
+      padding: 11px 17px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink) !important;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: white !important;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(390px, .84fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 100px);
+      padding-block: 74px 80px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 21px;
+      color: #657269;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: #89b633;
+      content: "";
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(44px, 5.3vw, 68px);
+      font-weight: 750;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+
+    h1 span {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+
+    h1 span::after {
+      position: absolute;
+      z-index: -1;
+      right: -4px;
+      bottom: 3px;
+      left: -5px;
+      height: 25%;
+      background: var(--green);
+      content: "";
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-copy {
+      max-width: 460px;
+      margin: 23px 0 27px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .button {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: var(--green-dark);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s, background .18s;
+    }
+
+    .button:hover { background: #b7e957; transform: translateY(-2px); }
+    .button:focus-visible, .option:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #78a832;
+      outline-offset: 3px;
+    }
+
+    .text-link {
+      color: #59665d;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .text-link span { margin-left: 5px; }
+
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 42px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat strong {
+      font-size: 19px;
+      letter-spacing: -.05em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .quiz-card {
+      position: relative;
+      padding: 26px;
+      border: 1px solid rgba(23, 36, 31, .07);
+      border-radius: 17px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-card::before {
+      position: absolute;
+      z-index: -1;
+      top: -18px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      border: 1px solid rgba(23, 36, 31, .12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .quiz-topline, .quiz-meta, .quiz-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #647168;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .quiz-label b {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #91c83e;
+      box-shadow: 0 0 0 4px #eff7e4;
+    }
+
+    .points {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #f2f4ef;
+      color: #59645d;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 4px;
+      margin-top: 19px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #edf0e9;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #9acb47;
+      transition: width .35s ease;
+    }
+
+    .quiz-content { min-height: 290px; }
+
+    .welcome {
+      padding-top: 27px;
+    }
+
+    .welcome .mini-tag {
+      display: inline-flex;
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: #f0f6e8;
+      color: #617e35;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .welcome h2, .result h2 {
+      margin: 15px 0 8px;
+      font-size: 26px;
+      letter-spacing: -.06em;
+      line-height: 1.12;
+    }
+
+    .welcome p, .result p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .name-field {
+      display: block;
+      margin-top: 20px;
+      color: #455149;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .name-field input {
+      width: 100%;
+      height: 43px;
+      margin-top: 7px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfa;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .name-field input::placeholder { color: #a0aaa2; }
+
+    .welcome .button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .question-view { display: none; padding-top: 20px; }
+
+    .quiz-meta {
+      color: #7a857d;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .quiz-meta .topic {
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: #f3f5f1;
+      color: #5a695e;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .question-text {
+      min-height: 52px;
+      margin: 15px 0 14px;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      line-height: 1.35;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      width: 100%;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 11px;
+      border: 1px solid #e8ebe5;
+      border-radius: 7px;
+      background: white;
+      color: #344139;
+      cursor: pointer;
+      text-align: left;
+      font-size: 11px;
+      transition: border-color .16s, background .16s, transform .16s;
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: #b2d878;
+      background: #fbfdf8;
+      transform: translateX(2px);
+    }
+
+    .option:disabled { cursor: default; }
+
+    .option-key {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      background: #f3f5f1;
+      color: #78847b;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .option.correct {
+      border-color: #9bce54;
+      background: #f3f9e9;
+      color: #354c1b;
+    }
+
+    .option.correct .option-key {
+      background: #a6d65c;
+      color: #203018;
+    }
+
+    .option.incorrect {
+      border-color: #efb4a1;
+      background: #fff6f2;
+      color: #8d4833;
+    }
+
+    .option.incorrect .option-key {
+      background: #f6c6b5;
+      color: #713e2e;
+    }
+
+    .feedback {
+      min-height: 16px;
+      margin-top: 9px;
+      color: #668d31;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .feedback.incorrect { color: #b4533c; }
+
+    .quiz-bottom {
+      min-height: 44px;
+      margin-top: 3px;
+      border-top: 1px solid #eff1ed;
+      color: #879189;
+      font-size: 10px;
+    }
+
+    .next-button {
+      padding: 8px 0 8px 8px;
+      border: 0;
+      background: transparent;
+      color: #445444;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .next-button:disabled { color: #b5bcb6; cursor: default; }
+
+    .result { display: none; padding-top: 28px; }
+
+    .result-score {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 17px 0 12px;
+    }
+
+    .result-score strong {
+      color: #38512a;
+      font-size: 54px;
+      letter-spacing: -.09em;
+      line-height: 1;
+    }
+
+    .result-score span {
+      color: #879189;
+      font-size: 13px;
+    }
+
+    .result .button { margin-top: 20px; }
+    .storage-note { min-height: 14px; margin-top: 10px !important; color: #9b6342 !important; font-size: 10px !important; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 12px; }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 40px);
+      letter-spacing: -.07em;
+    }
+
+    .section-heading > p {
+      max-width: 310px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .how-section { padding-block: 22px 83px; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .step {
+      min-height: 148px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.5);
+    }
+
+    .step-number {
+      display: inline-grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 7px;
+      background: #e9f4d8;
+      color: #57782b;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin: 18px 0 6px;
+      font-size: 14px;
+      letter-spacing: -.03em;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .leaderboard-section {
+      padding-block: 51px 59px;
+      background: #202b25;
+      color: white;
+    }
+
+    .leaderboard-section .eyebrow { color: #b2beaf; }
+    .leaderboard-section .section-heading > p { color: #b5c0b7; }
+    .leaderboard-section .section-heading h2 { color: white; }
+
+    .leaderboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .leaderboard-intro {
+      max-width: 360px;
+      color: #b5c0b7;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .leaderboard-intro strong { color: var(--green); }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .leaderboard-table th {
+      padding: 0 12px 12px;
+      color: #96a39a;
+      text-align: left;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .leaderboard-table td {
+      padding: 12px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .leaderboard-table td:first-child {
+      width: 36px;
+      color: #9aaa9e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leaderboard-table td:last-child {
+      color: var(--green);
+      text-align: right;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .empty-row td { color: #9eaaa2; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 21px;
+      color: #737e76;
+      font-size: 10px;
+    }
+
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr);
+        gap: 34px;
+        padding-block: 58px 66px;
+      }
+
+      h1 { font-size: clamp(44px, 5.7vw, 60px); }
+      .stats { gap: 17px; }
+      .stat { display: block; }
+      .stat span { display: block; margin-top: 4px; }
+      .quiz-card { padding: 21px; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 36px, 500px); }
+      .topbar { height: 68px; }
+      .nav { gap: 0; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 13px; font-size: 11px; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding-block: 51px 64px;
+      }
+
+      h1 { max-width: 500px; font-size: clamp(42px, 12vw, 64px); }
+      .hero-copy { margin-top: 18px; font-size: 14px; }
+      .stats { margin-top: 31px; }
+      .quiz-card { padding: 22px; }
+      .quiz-content { min-height: 280px; }
+      .quiz-card::before { top: -12px; right: -7px; width: 67px; height: 67px; }
+
+      .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+      .section-heading > p { max-width: 100%; }
+      .how-section { padding-block: 0 61px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 0; }
+      .step h3 { margin-top: 12px; }
+      .leaderboard-section { padding-block: 43px 46px; }
+      .leaderboard { grid-template-columns: 1fr; gap: 18px; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="Python Политех — на главную">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>PYTHON ПОЛИТЕХ<small>ОСНОВЫ ПРОГРАММИРОВАНИЯ</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О викторине</a>
+      <a href="#rating">Рейтинг</a>
+      <a class="nav-cta" href="#quiz">Начать тест <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Интерактивный тренажёр</p>
+        <h1 id="hero-title">Проверь,<br>насколько ты<br><span>на ты с Python.</span></h1>
+        <p class="hero-copy">Небольшая викторина по основам Python — чтобы закрепить пройденное и узнать, что уже получается отлично.</p>
+        <div class="hero-actions">
+          <a class="button" href="#quiz">Поехали проверим <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#about">Как всё устроено <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="stats" aria-label="О викторине в цифрах">
+          <div class="stat"><strong>12</strong><span>вопросов</span></div>
+          <div class="stat"><strong>4</strong><span>варианта ответа</span></div>
+          <div class="stat"><strong>~5</strong><span>минут на игру</span></div>
+        </div>
+      </div>
+
+      <section class="quiz-card" id="quiz" aria-label="Викторина по Python">
+        <div class="quiz-topline">
+          <div class="quiz-label"><b aria-hidden="true"></b> Python quiz</div>
+          <div class="points" id="score-pill">0 баллов</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Прогресс викторины" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="quiz-content">
+          <div class="welcome" id="welcome-screen">
+            <span class="mini-tag">Мини-челлендж</span>
+            <h2>Разомни мозги<br>и погнали кодить.</h2>
+            <p>12 вопросов по переменным, условиям, циклам и другим основам Python.</p>
+            <label class="name-field" for="player-name">Как тебя называть?
+              <input id="player-name" type="text" maxlength="20" placeholder="Например, Данила" autocomplete="given-name">
+            </label>
+            <button class="button" id="start-button" type="button">Начать викторину <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="question-view" id="question-screen" aria-live="polite">
+            <div class="quiz-meta">
+              <span id="question-count">Вопрос 1 из 12</span>
+              <span class="topic" id="question-topic">База Python</span>
+            </div>
+            <h2 class="question-text" id="question-text"></h2>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="result" id="result-screen" aria-live="polite">
+            <span class="mini-tag">Твой результат</span>
+            <h2 id="result-title">Отличная работа!</h2>
+            <div class="result-score"><strong id="result-score">0</strong><span>/ 12 баллов</span></div>
+            <p id="result-copy"></p>
+            <button class="button" id="restart-button" type="button">Сыграть ещё раз <span aria-hidden="true">↻</span></button>
+            <p class="storage-note" id="storage-note"></p>
+          </div>
+        </div>
+
+        <div class="quiz-bottom" id="quiz-footer">
+          <span id="footer-hint">Без таймера — отвечай в своём темпе</span>
+          <button class="next-button" id="next-button" type="button" disabled>Дальше →</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="shell how-section" id="about">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Просто и по делу</p>
+          <h2>Три шага — и результат</h2>
+        </div>
+        <p>Никаких регистраций и сложных правил. Только ты, Python и пара минут на проверку знаний.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Выбери ответ</h3>
+          <p>В каждом вопросе четыре варианта. Выбирай тот, который кажется верным.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Узнай, как правильно</h3>
+          <p>Сразу увидишь результат и правильный вариант — без ожидания до конца теста.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Попади в таблицу</h3>
+          <p>Набирай баллы, пробуй ещё раз и сравнивай результат с личным рекордом.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="leaderboard-section" id="rating">
+      <div class="shell leaderboard">
+        <div>
+          <p class="eyebrow">Локальный рейтинг</p>
+          <div class="section-heading">
+            <div><h2>Кто тут<br>главный питонист?</h2></div>
+          </div>
+          <p class="leaderboard-intro">Лучшие результаты сохраняются <strong>в этом браузере</strong>. Пройди тест и добавь своё имя в таблицу.</p>
+        </div>
+        <table class="leaderboard-table">
+          <thead><tr><th>Место</th><th>Игрок</th><th>Баллы</th></tr></thead>
+          <tbody id="leaderboard-body">
+            <tr class="empty-row"><td colspan="3">Пока пусто — самое время стать первым!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>Сделано с интересом к Python и обучению.</span>
+    <a href="quiz/README.md">Открыть исходный проект ↗</a>
+  </footer>
+
+  <script>
+    const questions = [
+      { text: "Какой тип у значения 3.14?", topic: "Типы данных", options: ["int", "float", "str", "bool"], answer: 1 },
+      { text: "Что выведет print(2 ** 3)?", topic: "Операторы", options: ["6", "8", "9", "23"], answer: 1 },
+      { text: "Какой оператор проверяет равенство двух значений?", topic: "Операторы", options: ["=", "==", "!=", ">="], answer: 1 },
+      { text: "Что вернёт len('Python')?", topic: "Строки", options: ["5", "6", "7", "Ошибку"], answer: 1 },
+      { text: "Чему равно 7 // 2?", topic: "Операторы", options: ["3.5", "3", "4", "1"], answer: 1 },
+      { text: "Что делает метод list.append(x)?", topic: "Списки", options: ["Добавляет x в конец списка", "Добавляет x в начало списка", "Удаляет x из списка", "Сортирует список"], answer: 0 },
+      { text: "Какое имя переменной записано без ошибок?", topic: "Переменные", options: ["2score", "score", "score-1", "my score"], answer: 1 },
+      { text: "Что выведет print(bool(''))?", topic: "Типы данных", options: ["True", "False", "Ошибку", "None"], answer: 1 },
+      { text: "Как создать пустой словарь?", topic: "Словари", options: ["d = []", "d = {}", "d = ()", "d = set()"], answer: 1 },
+      { text: "Сколько раз выполнится цикл for i in range(3)?", topic: "Циклы", options: ["2", "3", "4", "Бесконечно"], answer: 1 },
+      { text: "Что выведет print('ab' * 2)?", topic: "Строки", options: ["abab", "ababab", "Ошибку", "ab 2"], answer: 0 },
+      { text: "Какая функция просит пользователя ввести данные?", topic: "Функции", options: ["print()", "len()", "input()", "type()"], answer: 2 }
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+    const welcomeScreen = $("#welcome-screen");
+    const questionScreen = $("#question-screen");
+    const resultScreen = $("#result-screen");
+    const nextButton = $("#next-button");
+    const optionsBox = $("#options");
+    const progressTrack = $(".progress-track");
+
+    let order = [];
+    let position = 0;
+    let score = 0;
+    let playerName = "Игрок";
+    let answered = false;
+    let advanceTimer;
+
+    function showScreen(screen) {
+      welcomeScreen.style.display = screen === "welcome" ? "block" : "none";
+      questionScreen.style.display = screen === "question" ? "block" : "none";
+      resultScreen.style.display = screen === "result" ? "block" : "none";
+      $("#quiz-footer").style.display = screen === "question" ? "flex" : "none";
+      progressTrack.style.display = screen === "welcome" ? "none" : "block";
+    }
+
+    function updateProgress() {
+      const completed = position + (answered ? 1 : 0);
+      $(".progress-fill").style.width = `${Math.round(completed / questions.length * 100)}%`;
+      progressTrack.setAttribute("aria-valuenow", completed);
+      $("#score-pill").textContent = `${score} ${score === 1 ? "балл" : score > 1 && score < 5 ? "балла" : "баллов"}`;
+    }
+
+    function startQuiz() {
+      playerName = $("#player-name").value.trim().slice(0, 20) || "Игрок";
+      order = questions.map((_, index) => index);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      position = 0;
+      score = 0;
+      answered = false;
+      $("#storage-note").textContent = "";
+      showScreen("question");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearTimeout(advanceTimer);
+      answered = false;
+      const question = questions[order[position]];
+      $("#question-count").textContent = `Вопрос ${position + 1} из ${questions.length}`;
+      $("#question-topic").textContent = question.topic;
+      $("#question-text").textContent = question.text;
+      $("#feedback").textContent = "";
+      $("#feedback").className = "feedback";
+      $("#footer-hint").textContent = "Выбери один вариант ответа";
+      nextButton.disabled = true;
+      nextButton.textContent = position === questions.length - 1 ? "К результату →" : "Дальше →";
+      optionsBox.replaceChildren();
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.type = "button";
+        const key = document.createElement("span");
+        key.className = "option-key";
+        key.textContent = String.fromCharCode(65 + index);
+        const label = document.createElement("span");
+        label.textContent = option;
+        button.append(key, label);
+        button.addEventListener("click", () => chooseAnswer(index));
+        optionsBox.append(button);
+      });
+      updateProgress();
+    }
+
+    function chooseAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      const question = questions[order[position]];
+      const buttons = [...optionsBox.querySelectorAll("button")];
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add("correct");
+        else if (index === selected) button.classList.add("incorrect");
+      });
+
+      const feedback = $("#feedback");
+      if (selected === question.answer) {
+        score++;
+        feedback.textContent = "Точно! Отличный ответ.";
+      } else {
+        feedback.textContent = `Почти! Правильный ответ: ${question.options[question.answer]}`;
+        feedback.classList.add("incorrect");
+      }
+
+      $("#footer-hint").textContent = "Ответ принят";
+      nextButton.disabled = false;
+      updateProgress();
+      advanceTimer = setTimeout(nextQuestion, 1400);
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      clearTimeout(advanceTimer);
+      position++;
+      if (position === questions.length) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function getLeaderboard() {
+      try {
+        const value = JSON.parse(localStorage.getItem("politech-python-scores") || "[]");
+        return Array.isArray(value) ? value.filter((row) =>
+          row && typeof row.name === "string" && Number.isFinite(row.score)
+        ) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderLeaderboard() {
+      const body = $("#leaderboard-body");
+      const records = getLeaderboard().sort((a, b) => b.score - a.score).slice(0, 5);
+      body.replaceChildren();
+      if (!records.length) {
+        const row = body.insertRow();
+        row.className = "empty-row";
+        const cell = row.insertCell();
+        cell.colSpan = 3;
+        cell.textContent = "Пока пусто — самое время стать первым!";
+        return;
+      }
+      records.forEach((record, index) => {
+        const row = body.insertRow();
+        row.insertCell().textContent = String(index + 1).padStart(2, "0");
+        row.insertCell().textContent = record.name;
+        row.insertCell().textContent = `${record.score} / ${questions.length}`;
+      });
+    }
+
+    function showResult() {
+      showScreen("result");
+      const percent = Math.round(score / questions.length * 100);
+      $("#result-score").textContent = score;
+      $("#score-pill").textContent = `${score} из ${questions.length}`;
+      $("#progress-fill").style.width = "100%";
+      progressTrack.setAttribute("aria-valuenow", questions.length);
+      $("#result-title").textContent = percent >= 90 ? "Вот это уровень!" : percent >= 60 ? "Крепкая база!" : "Есть куда расти!";
+      $("#result-copy").textContent = percent >= 90
+        ? `${playerName}, Python тебе уже почти родной. Так держать!`
+        : percent >= 60
+          ? `${playerName}, хорошая работа. Ещё немного практики — и будет полный балл.`
+          : `${playerName}, отличный повод повторить основы и попробовать ещё раз.`;
+
+      const note = $("#storage-note");
+      try {
+        const records = getLeaderboard();
+        records.push({ name: playerName, score, date: new Date().toISOString() });
+        records.sort((a, b) => b.score - a.score);
+        localStorage.setItem("politech-python-scores", JSON.stringify(records.slice(0, 10)));
+      } catch {
+        note.textContent = "Браузер не разрешил сохранить результат на этом устройстве.";
+      }
+      renderLeaderboard();
+    }
+
+    $("#start-button").addEventListener("click", startQuiz);
+    $("#player-name").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") startQuiz();
+    });
+    nextButton.addEventListener("click", nextQuestion);
+    $("#restart-button").addEventListener("click", startQuiz);
+    renderLeaderboard();
+    showScreen("welcome");
+  </script>
+</body>
+</html>
