@@ -2,5 +2,4 @@ __pycache__/
 *.py[cod]
 quiz/leaderboard.json
 quiz/build/
-quiz/dist/
 quiz/*.spec
