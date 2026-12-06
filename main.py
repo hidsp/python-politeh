@@ -1,11 +1,17 @@
+import os
 import subprocess
 import sys
 
 def main():
     # krutim beskonechniy cikl poka ne nadoest
     while True:
+        available_tasks = [
+            task_num
+            for task_num in range(1, 19)
+            if os.path.isfile(f"task{task_num}.py") and os.path.getsize(f"task{task_num}.py") > 0
+        ]
         print("\n--- Menyu zadach ---")
-        print("Vvedi nomer zadachi ot 1 do 12 chtoby zapustit ee")
+        print(f"Vvedi nomer zadachi ({', '.join(map(str, available_tasks))}) chtoby zapustit ee")
         print("Vvedi 0 chtoby vyiti")
         
         choice = input("Tvoy vybor: ")
@@ -23,7 +29,7 @@ def main():
             break
             
         # proveryaem chto nomer v nuzhnom diapazone
-        if 1 <= task_num <= 12:
+        if task_num in available_tasks:
             file_name = f"task{task_num}.py"
             print(f"Zapuskayu {file_name}...\n")
             
@@ -34,7 +40,7 @@ def main():
             except FileNotFoundError:
                 print(f"Oshibka: ne mogu nayti fayl {file_name}")
         else:
-            print("Takoy zadachi net. Vvedi ot 1 do 10.")
+            print("Takoy zadachi net ili ona poka ne zapolnena.")
 
 if __name__ == "__main__":
     main()
